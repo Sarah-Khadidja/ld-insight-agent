@@ -58,10 +58,7 @@ export default function App() {
                   </li>
                 ))}
               </ul>
-              <div className="d-flex align-items-center gap-medium pb-medium lg:pb-none lg:ms-auto">
-                <p className="d-none xl:d-block mb-none fs-bs text-muted avertissement">
-                  Prototype sur données fictives. Les recommandations sont à valider par un humain.
-                </p>
+              <div className="d-flex align-items-center pb-medium lg:pb-none lg:ms-auto">
                 <button type="button" className="btn btn-minimal btn-small" onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}>
                   {theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre"}
                 </button>

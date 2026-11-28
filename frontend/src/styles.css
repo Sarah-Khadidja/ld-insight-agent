@@ -71,7 +71,6 @@ html, body, #root { height: 100%; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-.avertissement { max-width: 28rem; }
 .courbes-conteneur { max-width: 60rem; }
 
 /* Les questions d'exemple sont des phrases longues : on autorise le retour à la ligne dans la chip. */
