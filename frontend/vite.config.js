@@ -4,9 +4,10 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 5173,
+    port: 5180,
+    strictPort: true,
     proxy: {
-      "/api": process.env.API_URL || "http://localhost:8000",
+      "/api": process.env.API_URL || "http://localhost:8010",
     },
   },
 });

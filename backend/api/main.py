@@ -1,7 +1,7 @@
 """API FastAPI du L&D Insight Agent.
 
 Lancement (depuis le dossier backend) :
-    uvicorn api.main:app --reload
+    uvicorn api.main:app --reload --port 8010
 """
 
 from fastapi import FastAPI, HTTPException, Query
@@ -15,7 +15,7 @@ app = FastAPI(title="L&D Insight Agent API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=["http://localhost:5180", "http://127.0.0.1:5180"],
     allow_methods=["*"],
     allow_headers=["*"],
 )

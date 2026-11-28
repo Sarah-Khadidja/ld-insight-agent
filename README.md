@@ -32,10 +32,10 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 cd backend
-uvicorn api.main:app --reload
+uvicorn api.main:app --reload --port 8010
 ```
 
-API sur http://localhost:8000, documentation interactive sur http://localhost:8000/docs.
+API sur http://localhost:8010, documentation interactive sur http://localhost:8010/docs.
 
 | Méthode | Route | Rôle |
 |---|---|---|
@@ -53,7 +53,7 @@ npm install
 npm run dev
 ```
 
-Interface sur http://localhost:5173 (les appels `/api` sont redirigés vers le backend).
-Si le backend tourne sur un autre port : `$env:API_URL="http://localhost:8001"; npm run dev`.
+Interface sur http://localhost:5180 (les appels `/api` sont redirigés vers le backend).
+Si le backend tourne sur un autre port : `$env:API_URL="http://localhost:8020"; npm run dev`.
 
 La dictée vocale utilise la Web Speech API : elle fonctionne dans Chrome et Edge.
