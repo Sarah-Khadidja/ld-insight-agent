@@ -1,5 +1,7 @@
 # Audit du frontend actuel (28/11/2026)
 
+> **Statut (28/11/2026)** : écarts traités lors de la refonte OUDS. Restent ouverts : sprite d'icônes provisoire (`frontend/public/icones.svg`) à remplacer par Solaris ; seuil d'alerte de 50 % (`Dashboard.jsx`) à valider par la Direction L&D.
+
 État de `frontend/` au moment où ce skill a été installé. Le frontend a été écrit **avant** l'adoption de la charte Orange : il n'utilise pas encore OUDS Web (les paquets `@ouds/web-common` et `@ouds/web-orange` 1.6.0 sont installés mais pas importés). À traiter lors de la refonte.
 
 | Fichier | Écart | Règle du skill | Correction attendue |
