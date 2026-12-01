@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!--
+    Sprite provisoire : la bibliothèque Solaris d'Orange n'est pas open source et n'est
+    pas livrée avec OUDS Web. Remplacer ces symboles par ceux de Solaris (mêmes id)
+    dès que le projet y a accès.
+  -->
+  <symbol id="lecture" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M8 5v14l11-7z" />
+  </symbol>
+</svg>

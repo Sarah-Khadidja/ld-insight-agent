@@ -1,0 +1,79 @@
+/*
+  Complément à OUDS Web : uniquement ce que les composants et utilitaires ne couvrent pas
+  (hauteur de l'application plein écran, jauges, marques du graphique SVG).
+  Couleurs : tokens var(--bs-…) exclusivement.
+*/
+
+html, body, #root { height: 100%; }
+
+.app { display: flex; flex-direction: column; height: 100%; }
+.contenu { flex: 1; min-height: 0; }
+
+/* Vue agent : scène et conversation partagent la hauteur disponible. */
+.agent-vue { height: 100%; }
+.scene-zone { flex: 1 1 55%; min-height: 0; }
+.scene { height: 100%; }
+.scene-canvas { min-height: 0; }
+.scene-canvas canvas { touch-action: pan-y; }
+.scene-statut { min-height: 1.5em; max-width: 36rem; text-align: center; }
+
+.conversation { flex: 1 1 45%; min-height: 0; border-inline-start: var(--bs-border-width) solid var(--bs-color-border-muted); }
+.fil { min-height: 0; }
+.message-user { max-width: 85%; }
+.message-agent > :last-child { margin-bottom: 0; }
+.message-agent ul, .message-agent ol { padding-inline-start: 1.25rem; }
+
+@media (max-width: 1023.98px) {
+  .agent-vue { height: auto; min-height: 100%; }
+  .scene-zone { flex: none; height: 55vh; }
+  .conversation { flex: none; min-height: 32rem; border-inline-start: 0; }
+}
+
+/* Tableau de bord */
+.dashboard { height: 100%; overflow-y: auto; }
+
+.priorite { border-bottom: var(--bs-border-width) solid var(--bs-color-border-muted); }
+.priorite-valeur { min-width: 5.5ch; font-variant-numeric: tabular-nums; }
+
+.tableau-activation { font-variant-numeric: tabular-nums; }
+.tableau-activation .cellule { min-width: 11rem; }
+
+/* Jauge : piste neutre, remplissage neutre ; orange (aplat de marque) seulement sous le seuil. */
+.jauge { position: relative; height: 0.5rem; background: var(--bs-color-surface-secondary); }
+.jauge-valeur { height: 100%; background: var(--bs-color-content-muted); }
+.sous-seuil .jauge-valeur { background: var(--bs-color-surface-brand-primary); }
+.jauge-seuil { position: absolute; top: -0.1875rem; bottom: -0.1875rem; width: 2px; background: var(--bs-color-content-default); }
+
+.filtre { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+.courbes { width: 100%; height: auto; display: block; }
+.courbes .grille { stroke: var(--bs-color-border-muted); }
+.courbes .axe { fill: var(--bs-color-content-muted); font-size: 0.75rem; }
+.courbes .seuil { stroke: var(--bs-color-content-default); stroke-width: 1; stroke-dasharray: 4 4; }
+.courbes .reticule { stroke: var(--bs-color-border-emphasized); stroke-dasharray: 2 3; }
+.courbes .serie { fill: none; stroke: var(--bs-color-content-muted); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.courbes .serie-mise { stroke: var(--bs-color-content-brand-primary); stroke-width: 3; }
+.courbes .etiquette { fill: var(--bs-color-content-muted); font-size: 0.8125rem; }
+.courbes .etiquette-mise { fill: var(--bs-color-content-default); font-weight: 700; }
+.courbes .point { fill: var(--bs-color-content-muted); stroke: var(--bs-color-bg-primary); stroke-width: 2; }
+.courbes .point-mis { fill: var(--bs-color-content-brand-primary); }
+
+.infobulle {
+  position: absolute; top: 0.75rem; z-index: 3; pointer-events: none;
+  min-width: 13rem; white-space: nowrap;
+  background: var(--bs-color-bg-primary);
+  border: var(--bs-border-width) solid var(--bs-color-border-emphasized);
+  font-size: var(--bs-font-size-body-small);
+}
+.ligne-info { display: flex; justify-content: space-between; gap: 1rem; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.courbes-conteneur { max-width: 60rem; }
+
+/* Les questions d'exemple sont des phrases longues : on autorise le retour à la ligne dans la chip. */
+.chip-suggestion { white-space: normal; flex-shrink: 1; max-width: 100%; }
+.scene-canvas { overflow: hidden; }
+.app, .contenu { min-width: 0; overflow-x: hidden; }

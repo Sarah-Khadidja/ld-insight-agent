@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L&amp;D Insight Agent</title>
+    <link rel="preload" href="/icones.svg" as="image" type="image/svg+xml" />
+    <script>
+      // Appliqué avant le rendu pour éviter un flash du mauvais thème.
+      (function () {
+        var choix = localStorage.getItem("theme");
+        if (!choix) choix = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-bs-theme", choix);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
